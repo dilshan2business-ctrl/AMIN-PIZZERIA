@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scopri Amin, pizzeria da asporto a Romanengo in Via Carlo Guaiarini 7. Nuova gestione, pizza, kebab, piadine, fagottini e nuggets di pollo. Servizio veloce e massima attenzione all’igiene.">
+    <meta name="keywords" content="pizzeria Romanengo, pizza da asporto Romanengo, kebab Romanengo, piadine Romanengo, nuova gestione pizzeria Romanengo, pizzeria Via Carlo Guaiarini, asporto Romanengo CR">
+    <title>Amin Pizzeria da Asporto a Romanengo (CR) | Pizza, Kebab, Piadine</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+   
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D92525',
+                            dark: '#1A1A1A',
+                            gold: '#D4AF37',
+                            green: '#2E7D32',
+                            light: '#F8F9FA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Amin Pizzeria da Asporto",
+      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=1200",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via Carlo Guaiarini 7",
+        "addressLocality": "Romanengo",
+        "addressRegion": "CR",
+        "postalCode": "26014",
+        "addressCountry": "IT"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.3789,
+        "longitude": 9.7915
+      },
+      "url": "https://www.aminpizzeria.it",
+      "telephone": "+393000000000",
+      "servesCuisine": ["Pizza", "Kebab", "Italiana", "Fast Food"],
+      "priceRange": "€",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "18:00",
+          "closes": "22:30"
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        /* Custom Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.6) 100%);
+        }
+        .combo-card {
+            background: linear-gradient(135deg, #fff 0%, #fdfbf5 100%);
+            border: 2px solid #D4AF37;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-dark bg-brand-light antialiased">
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/393000000000" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:bg-[#1ebd5a] transition transform hover:scale-110 flex items-center justify-center">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 bg-brand-dark text-white shadow-md transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fas fa-pizza-slice text-brand-red text-3xl mr-2"></i>
+                    <span class="font-serif font-bold text-3xl tracking-wide">AMIN</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#chi-siamo" class="hover:text-brand-gold transition font-medium">Chi Siamo</a>
+                    <a href="#menu" class="hover:text-brand-gold transition font-medium">Menù & Offerte</a>
+                    <a href="#recensioni" class="hover:text-brand-gold transition font-medium">Perché Sceglierci</a>
+                    <a href="#contatti" class="hover:text-brand-gold transition font-medium">Contatti</a>
+                    <a href="tel:+393000000000" class="bg-brand-red hover:bg-red-700 text-white px-6 py-2 rounded-full font-bold transition shadow-lg flex items-center">
+                        <i class="fas fa-phone-alt mr-2"></i> Ordina Ora
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-gray-700">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <a href="#chi-siamo" class="block px-3 py-2 text-white font-medium hover:text-brand-gold">Chi Siamo</a>
+                <a href="#menu" class="block px-3 py-2 text-white font-medium hover:text-brand-gold">Menù & Offerte</a>
+                <a href="#contatti" class="block px-3 py-2 text-white font-medium hover:text-brand-gold">Contatti</a>
+                <a href="tel:+393000000000" class="block w-full text-center mt-4 bg-brand-red text-white px-6 py-3 rounded-md font-bold">
+                    <i class="fas fa-phone-alt mr-2"></i> Chiama Ora
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&q=80&w=2000" alt="Pizza appena sfornata da Amin" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+       
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-green/20 text-brand-green border border-brand-green bg-white/10 backdrop-blur-sm mb-4 font-bold uppercase tracking-wider text-sm">Nuova Gestione</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                La tua pizza da asporto a Romanengo,<br><span class="text-brand-gold">veloce e gustosa.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 font-medium max-w-2xl mx-auto drop-shadow-md">
+                Massima attenzione a qualità, igiene e servizio rapido. Da Amin trovi pizze, kebab, piadine, fagottini e nuggets preparati con cura, pronti per il tuo asporto.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="tel:+393000000000" class="w-full sm:w-auto bg-brand-red hover:bg-red-700 text-white text-lg font-bold py-4 px-8 rounded-full shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center">
+                    <i class="fas fa-phone-alt mr-3 text-xl"></i> Chiama per ordinare
+                </a>
+                <a href="https://wa.me/393000000000" target="_blank" class="w-full sm:w-auto bg-transparent border-2 border-white hover:bg-white hover:text-brand-dark text-white text-lg font-bold py-4 px-8 rounded-full shadow-xl transition transform hover:-translate-y-1 flex items-center justify-center">
+                    <i class="fab fa-whatsapp mr-3 text-xl"></i> Contattaci su WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Punti di Forza -->
+    <section class="py-12 bg-brand-dark text-white relative -mt-6 z-20 mx-4 md:mx-auto max-w-6xl rounded-2xl shadow-2xl">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 px-6 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-sync-alt text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Nuova Gestione</h3>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-stopwatch text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Servizio Veloce</h3>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-hand-sparkles text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Massima Igiene</h3>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-shopping-bag text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Asporto Pratico</h3>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Posizione Comoda</h3>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-brand-red rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-heart text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-sm uppercase">Amore per i Clienti</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chi Siamo (Story) -->
+    <section id="chi-siamo" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative">
+                    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&q=80&w=800" alt="Lavoro in pizzeria" class="rounded-2xl shadow-2xl object-cover h-[500px] w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-brand-gold text-brand-dark p-6 rounded-xl shadow-xl max-w-xs">
+                        <p class="font-serif font-bold text-xl italic">"Il sapore della famiglia, l'efficienza della nuova gestione."</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-brand-red font-bold tracking-wider uppercase mb-2">La Nostra Storia</h2>
+                    <h3 class="text-4xl font-serif font-bold mb-6 text-brand-dark">Il calore della famiglia in ogni ordine</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        La pizzeria <strong>Amin</strong> nasce dalla profonda passione di un imprenditore marocchino che ha scelto di dare al locale il nome del proprio figlio dodicenne. Amin non è solo un nome sull'insegna, ma un simbolo autentico di famiglia, dedizione, futuro e spirito di sacrificio.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                        Oggi il locale riapre le sue porte a Romanengo con una <strong>nuova gestione</strong> completamente rinnovata. Il nostro obiettivo? Offrirvi un servizio d'asporto rapido, organizzato e infallibile. Dal momento in cui vedi il nostro bancone a vista fino alla consegna del tuo ordine, noterai una pulizia scrupolosa, ingredienti di qualità e un sorriso pronto ad accoglierti.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1 mr-3 text-lg"></i>
+                            <span class="text-gray-700 font-medium">Igiene e pulizia come priorità assolute e inflessibili.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1 mr-3 text-lg"></i>
+                            <span class="text-gray-700 font-medium">Locale rinnovato, organizzato a vista per la massima trasparenza.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1 mr-3 text-lg"></i>
+                            <span class="text-gray-700 font-medium">Gestione familiare che trasmette calore e accoglienza.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cosa Offriamo (Menu) -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-red font-bold tracking-wider uppercase mb-2">Il Nostro Menù</h2>
+                <h3 class="text-4xl font-serif font-bold text-brand-dark mb-4">Gusto e Praticità per il tuo Asporto</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Da Amin trovi un menù pensato per soddisfare ogni voglia: pizze fragranti, kebab gustosi, piadine sfiziose, fagottini saporiti e nuggets di pollo croccanti. Tutto preparato velocemente per te.
+                </p>
+            </div>
+
+            <!-- Combo Giovani (Marketing Strategy) -->
+            <div class="mb-16">
+                <div class="bg-brand-dark rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-red text-white text-sm font-bold px-4 py-1 rounded-bl-xl uppercase tracking-wider">
+                        Le Offerte più amate
+                    </div>
+                    <h4 class="text-3xl font-serif font-bold text-brand-gold mb-8 text-center"><i class="fas fa-fire-alt mr-2"></i> Super Combo Risparmio</h4>
+                   
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Combo 1 -->
+                        <div class="combo-card rounded-2xl p-6 relative transition transform hover:-translate-y-2">
+                            <h5 class="text-xl font-bold text-brand-dark mb-2">Menù Amin Junior</h5>
+                            <p class="text-gray-600 text-sm mb-4">La scelta preferita dai più giovani!</p>
+                            <ul class="text-brand-dark font-medium mb-6 space-y-2">
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Pizza Margherita</li>
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Patatine Fritte Piccole</li>
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Bibita in Lattina</li>
+                            </ul>
+                            <div class="flex justify-between items-end border-t border-gray-200 pt-4">
+                                <span class="text-sm text-gray-500 line-through">€ 11,50</span>
+                                <span class="text-3xl font-black text-brand-red">€ 10,00</span>
+                            </div>
+                        </div>
+
+                        <!-- Combo 2 -->
+                        <div class="combo-card rounded-2xl p-6 relative transition transform hover:-translate-y-2">
+                            <h5 class="text-xl font-bold text-brand-dark mb-2">Combo Kebab Perfetto</h5>
+                            <p class="text-gray-600 text-sm mb-4">Per chi cerca un pasto sostanzioso e veloce.</p>
+                            <ul class="text-brand-dark font-medium mb-6 space-y-2">
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Panino Kebab Classico</li>
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Patatine Fritte Piccole</li>
+                                <li><i class="fas fa-plus text-brand-red text-xs mr-2"></i> Bibita in Lattina</li>
+                            </ul>
+                            <div class="flex justify-between items-end border-t border-gray-200 pt-4">
+                                <span class="text-sm text-gray-500 line-through">€ 11,50</span>
+                                <span class="text-3xl font-black text-brand-red">€ 10,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classic Menu Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Pizze Classiche -->
+                <div class="bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-pizza-slice text-brand-red text-2xl mr-3"></i>
+                        <h4 class="text-2xl font-bold font-serif text-brand-dark">Pizze Tradizionali</h4>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Marinara</h5>
+                                <p class="text-xs text-gray-500">Pomodoro, aglio, origano, olio</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 5,00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Margherita</h5>
+                                <p class="text-xs text-gray-500">Pomodoro, mozzarella, origano</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 6,00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Prosciutto</h5>
+                                <p class="text-xs text-gray-500">Pomodoro, mozzarella, prosciutto cotto</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 7,00</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Diavola</h5>
+                                <p class="text-xs text-gray-500">Pomodoro, mozzarella, salamino piccante</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 7,00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kebab & Piadine -->
+                <div class="bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-drumstick-bite text-brand-red text-2xl mr-3"></i>
+                        <h4 class="text-2xl font-bold font-serif text-brand-dark">Kebab & Piadine</h4>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Panino Kebab</h5>
+                                <p class="text-xs text-gray-500">Carne, insalata, pomodoro, cipolla, salse</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 6,00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Piadina Kebab</h5>
+                                <p class="text-xs text-gray-500">Piadina arrotolata con carne e verdure</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 6,00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Piadina Classica</h5>
+                                <p class="text-xs text-gray-500">Prosciutto crudo/cotto, formaggio, rucola</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 6,00</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Fagottini</h5>
+                                <p class="text-xs text-gray-500">Ripieni e gustosi, ideali come snack</p>
+                            </div>
+                            <span class="text-xs bg-brand-gold text-white px-2 py-1 rounded font-bold">Chiedi i gusti!</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sfiziosità -->
+                <div class="bg-gray-50 rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-utensils text-brand-red text-2xl mr-3"></i>
+                        <h4 class="text-2xl font-bold font-serif text-brand-dark">Fritti & Sfiziosità</h4>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Patatine Fritte Piccole</h5>
+                                <p class="text-xs text-gray-500">Croccanti e dorate</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 3,00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-gray-200 pb-2">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Patatine Fritte Grandi</h5>
+                                <p class="text-xs text-gray-500">Porzione generosa da condividere</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 4,50</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <div>
+                                <h5 class="font-bold text-gray-800">Nuggets di Pollo</h5>
+                                <p class="text-xs text-gray-500">Bocconcini di pollo croccanti (6 pezzi)</p>
+                            </div>
+                            <span class="font-bold text-brand-red">€ 4,50</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+           
+            <div class="text-center mt-12">
+                <a href="tel:+393000000000" class="inline-flex items-center bg-brand-dark hover:bg-gray-800 text-white font-bold py-4 px-10 rounded-full shadow-lg transition transform hover:scale-105 text-lg">
+                    <i class="fas fa-phone-alt mr-3 text-brand-gold"></i> Ordina Adesso per l'Asporto
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO Locale Section -->
+    <section class="py-12 bg-gray-100 border-y border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 font-serif">La tua scelta d'eccellenza a Romanengo</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Amin è il punto di riferimento per chi cerca una vera <strong>pizzeria da asporto a Romanengo</strong>, in provincia di Cremona. Situata all’incrocio strategico di <strong>Via < Carlo Guaiarini 7</strong>, è la scelta ideale per ordinare in comodità <strong>pizza, kebab, piadine</strong> e altri prodotti da asporto in modo veloce e pratico. Se cerchi una <strong>pizza da asporto a Romanengo</strong> o un ottimo <strong>kebab a Romanengo CR</strong> che garantisca nuova gestione, altissima attenzione all’igiene e servizio rapido, Amin è la soluzione giusta per te e la tua famiglia.
+            </p>
+        </div>
+    </section>
+
+    <!-- Recensioni / Trust -->
+    <section id="recensioni" class="py-20 bg-brand-light relative overflow-hidden">
+        <!-- Decorazioni -->
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 text-gray-200 opacity-50">
+            <i class="fas fa-pizza-slice text-9xl"></i>
+        </div>
+       
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-red font-bold tracking-wider uppercase mb-2">Fiducia e Garanzia</h2>
+                <h3 class="text-4xl font-serif font-bold text-brand-dark">Il nuovo standard dell'Asporto</h3>
+            </div>
+           
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-brand-red text-center">
+                    <i class="fas fa-broom text-4xl text-brand-red mb-4"></i>
+                    <h4 class="font-bold text-xl mb-2">Locale Impeccabile</h4>
+                    <p class="text-gray-600 text-sm">La nuova gestione ha introdotto protocolli severissimi per l'ordine e la pulizia. Da noi vedi come lavoriamo!</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-brand-gold text-center">
+                    <i class="fas fa-bolt text-4xl text-brand-gold mb-4"></i>
+                    <h4 class="font-bold text-xl mb-2">Mai Più Attese</h4>
+                    <p class="text-gray-600 text-sm">Ottimizziamo i tempi di preparazione per garantirti un ritiro rapido della tua pizza o kebab, caldo e fumante.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-brand-green text-center">
+                    <i class="fas fa-medal text-4xl text-brand-green mb-4"></i>
+                    <h4 class="font-bold text-xl mb-2">Qualità Costante</h4>
+                    <p class="text-gray-600 text-sm">Selezioniamo ingredienti freschi e controllati ogni giorno, per un sapore autentico che non delude mai.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-brand-dark text-center">
+                    <i class="fas fa-smile text-4xl text-brand-dark mb-4"></i>
+                    <h4 class="font-bold text-xl mb-2">Soddisfazione</h4>
+                    <p class="text-gray-600 text-sm">La felicità dei nostri clienti è tutto. Vogliamo offrire a Romanengo un'esperienza d'asporto affidabile e curata.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatti e Mappa -->
+    <section id="contatti" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 bg-white shadow-2xl rounded-3xl overflow-hidden border border-gray-100">
+                <!-- Info Contatti -->
+                <div class="lg:w-1/3 bg-brand-dark text-white p-10 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-3xl font-serif font-bold text-brand-gold mb-6">Contattaci</h2>
+                        <p class="text-gray-300 mb-8 text-sm">
+                            Contatta Amin per ordinazioni, prenotazioni da asporto o informazioni sul menù. Siamo facilmente raggiungibili in una posizione comoda con parcheggio.
+                        </p>
+                       
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-brand-red text-xl mt-1 w-8"></i>
+                                <div>
+                                    <h5 class="font-bold">Indirizzo</h5>
+                                    <p class="text-gray-300">Via Carlo Guaiarini 7<br>26014 Romanengo (CR)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-brand-red text-xl mt-1 w-8"></i>
+                                <div>
+                                    <h5 class="font-bold">Telefono / Ordini</h5>
+                                    <a href="tel:+393000000000" class="text-gray-300 hover:text-white hover:underline transition">+39 300 000 0000</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-brand-red text-xl mt-1 w-8"></i>
+                                <div>
+                                    <h5 class="font-bold">Email</h5>
+                                    <a href="mailto:info@aminpizzeria.it" class="text-gray-300 hover:text-white hover:underline transition">info@aminpizzeria.it</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-brand-red text-xl mt-1 w-8"></i>
+                                <div>
+                                    <h5 class="font-bold">Orari di Apertura</h5>
+                                    <p class="text-gray-300 text-sm">Mar - Dom: 18:00 - 22:30<br><span class="text-brand-red font-medium">Lunedì: Chiuso</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="mt-10 space-y-3">
+                        <a href="tel:+393000000000" class="block w-full text-center bg-brand-red hover:bg-red-700 text-white font-bold py-3 rounded-xl transition">
+                            <i class="fas fa-phone mr-2"></i> Chiama Ora
+                        </a>
+                        <a href="https://wa.me/393000000000" class="block w-full text-center bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3 rounded-xl transition">
+                            <i class="fab fa-whatsapp mr-2"></i> Ordina su WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mappa Integrata -->
+                <div class="lg:w-2/3 min-h-[400px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2797.106497262115!2d9.789311315556201!3d45.37890397910008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478148e1b0b5e4f7%3A0xc8b8e0a8d6e3e1!2sVia%20Carlo%20Guaiarini%2C%207%2C%2026014%20Romanengo%20CR!5e0!3m2!1sit!2sit!4v1680000000000!5m2!1sit!2sit"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mappa posizione Pizzeria Amin a Romanengo">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-brand-red text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fas fa-envelope-open-text text-5xl mb-6 text-brand-gold"></i>
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4">Iscriviti alla newsletter di Amin</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">
+                Ricevi aggiornamenti su offerte speciali, promozioni (come i nostri menu Combo!), novità del menù e nuove pizze. Resta sempre informato sulle occasioni da non perdere.
+            </p>
+           
+            <form action="#" class="max-w-xl mx-auto" onsubmit="event.preventDefault(); alert('Grazie per l\'iscrizione!');">
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <input type="text" placeholder="Il tuo Nome" required class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                    <input type="email" placeholder="La tua Email" required class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                </div>
+                <div class="flex items-start text-left mb-6">
+                    <input type="checkbox" id="privacy" required class="mt-1 mr-2 w-4 h-4 text-brand-dark rounded focus:ring-brand-gold">
+                    <label for="privacy" class="text-sm text-gray-100">Accetto la privacy policy e acconsento al trattamento dei dati per l'invio della newsletter.</label>
+                </div>
+                <button type="submit" class="w-full bg-brand-dark hover:bg-gray-900 text-white font-bold py-4 rounded-lg transition shadow-xl text-lg">
+                    Iscriviti Ora <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-400 py-8 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="font-serif font-bold text-2xl text-white mb-4">
+                <i class="fas fa-pizza-slice text-brand-red mr-2"></i> AMIN
+            </div>
+            <p class="mb-2">Pizzeria da Asporto • Nuova Gestione</p>
+            <p class="text-sm">Via Carlo Guaiarini 7, 26014 Romanengo (CR)</p>
+            <div class="mt-6 text-xs text-gray-600">
+                &copy; <span id="year"></span> Amin Pizzeria. Tutti i diritti riservati. <br>
+                Sviluppato per garantire la migliore esperienza e ottimizzato per l'asporto locale.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar style on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-xl', 'bg-opacity-95', 'backdrop-blur-md');
+            } else {
+                nav.classList.remove('shadow-xl', 'bg-opacity-95', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body>
+</html>
